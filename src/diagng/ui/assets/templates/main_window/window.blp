@@ -540,6 +540,7 @@ template $MainWindow: Adw.ApplicationWindow {
   default-width: 800;
   name: "DiagNG";
   title: "DiagNG";
+  close-request => $on_close();
 }
 
 Adw.Dialog authorize_spawn_dialog {

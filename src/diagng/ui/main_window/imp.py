@@ -176,6 +176,12 @@ class MainWindow(Adw.ApplicationWindow):
 
         self.reset_state()
 
+    @Gtk.Template.Callback()
+    def on_close(self, *args):
+        for window in self.app.get_windows():
+            window.close()
+            window.set_application(None)
+
     def bind_data(self):
 
         if self.app.can_spawn_commands:

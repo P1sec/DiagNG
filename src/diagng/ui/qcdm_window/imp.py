@@ -226,6 +226,7 @@ class QCDMWindow(Adw.Window):
         # ==> TODO ⚠️ initialize logging when buttons
         # in the PCAP tab are clicked
 
+        self.set_application(parent.app)
         self.set_transient_for(parent)
         self.set_title(self.input_obj.full_name)
         self.input_obj.connect('notify::full-name', self.on_title_change)

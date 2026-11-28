@@ -666,6 +666,7 @@ And use a command such as "adb devices -l" to launch it, then restart the app.</
     <property name="default-width">800</property>
     <property name="name">DiagNG</property>
     <property name="title">DiagNG</property>
+    <signal name="close-request" handler="on_close"/>
   </template>
   <object class="AdwDialog" id="authorize_spawn_dialog">
     <property name="child">

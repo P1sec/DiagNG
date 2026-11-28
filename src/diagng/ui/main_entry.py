@@ -123,7 +123,8 @@ class MainApplication(Adw.Application):
 
             error('Caught Python exception: \n' + tb_string)
 
-            if self.window:
+            window = self.get_active_window() or self.window
+            if window:
                 dialog = Adw.AlertDialog.new(
                     '⚠️ Caught Python exception', tb_string
                 )
