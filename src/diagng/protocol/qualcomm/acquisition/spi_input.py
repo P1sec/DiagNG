@@ -84,9 +84,9 @@ class SerialQCDMInput(BaseQCDMInput):
         parameters: GLib.Variant,
     ):
         self.closed.emit()
-        if self.serial_port.tty_device_path in _connected_ports:
+        if _connected_ports.get(self.serial_port.tty_device_path) is self:
             del _connected_ports[self.serial_port.tty_device_path]
-        self.serial_port.connected = False
+            self.serial_port.connected = False
         self.main_window.update_serial_modems()
 
         reason = str(parameters[0])
@@ -109,9 +109,9 @@ class SerialQCDMInput(BaseQCDMInput):
     def close(self):
         def close_cb(proxy, result, obj_path):
             self.closed.emit()
-            if self.serial_port.tty_device_path in _connected_ports:
+            if _connected_ports.get(self.serial_port.tty_device_path) is self:
                 del _connected_ports[self.serial_port.tty_device_path]
-            self.serial_port.connected = False
+                self.serial_port.connected = False
             self.main_window.update_serial_modems()
 
             if isinstance(result, Exception):

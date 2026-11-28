@@ -77,6 +77,10 @@ class USBInterfaceRow(Adw.ExpanderRow):
                     'Disconnect' if item.connected else 'Connect'
                 )
                 if item.connected:
+                    try:
+                        connect_btn.disconnect_by_func(window.connect_usb_intf)
+                    except TypeError:
+                        pass
                     connect_btn.connect(
                         'clicked',
                         window.disconnect_usb_intf,
@@ -84,6 +88,12 @@ class USBInterfaceRow(Adw.ExpanderRow):
                         item,
                     )
                 else:
+                    try:
+                        connect_btn.disconnect_by_func(
+                            window.disconnect_usb_intf
+                        )
+                    except TypeError:
+                        pass
                     connect_btn.connect(
                         'clicked',
                         window.connect_usb_intf,

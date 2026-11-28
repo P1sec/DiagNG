@@ -88,9 +88,9 @@ class USBQCDMInput(BaseQCDMInput):
         parameters: GLib.Variant,
     ):
         self.closed.emit()
-        if self.usb_intf.full_intf_id in _connected_ports:
+        if _connected_ports.get(self.usb_intf.full_intf_id) is self:
             del _connected_ports[self.usb_intf.full_intf_id]
-        self.usb_intf.connected = False
+            self.usb_intf.connected = False
         self.main_window.update_usb_devices()
 
         reason = str(parameters[0])
@@ -112,9 +112,9 @@ class USBQCDMInput(BaseQCDMInput):
     def close(self):
         def close_cb(proxy, result, obj_path):
             self.closed.emit()
-            if self.usb_intf.full_intf_id in _connected_ports:
+            if _connected_ports.get(self.usb_intf.full_intf_id) is self:
                 del _connected_ports[self.usb_intf.full_intf_id]
-            self.usb_intf.connected = False
+                self.usb_intf.connected = False
             self.main_window.update_usb_devices()
 
             if isinstance(result, Exception):
