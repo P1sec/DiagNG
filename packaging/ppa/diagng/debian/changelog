@@ -1,3 +1,11 @@
+diagng (0.1.8) bionic; urgency=low
+
+  * Fix permissions when copying system files outside of Flatpak
+  * Display Python errors in the right window of the GTK app
+  * Fix event handling when opening multiple USB and SPI devices
+
+ -- Marin <p1-mmr@users.noreply.github.com>  Sat, 28 Nov 2026 15:33:07 +0100
+
 diagng (0.1.7) bionic; urgency=low
 
   * Correctly reload the dbus-broker daemon after installing the system service rule when needed

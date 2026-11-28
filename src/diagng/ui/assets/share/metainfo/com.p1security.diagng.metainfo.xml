@@ -75,6 +75,15 @@
     -->
     <content_rating type="oars-1.1" />
     <releases>
+        <release version="0.1.8" date="2026-11-28">
+            <description>
+                <ul>
+                    <li>Fix permissions when copying system files outside of Flatpak</li>
+                    <li>Display Python errors in the right window of the GTK app</li>
+                    <li>Fix event handling when opening multiple USB and SPI devices</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.1.7" date="2026-11-12">
             <description>
                 <ul>
