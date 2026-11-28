@@ -10,7 +10,7 @@ import gi
 
 gi.require_version('Adw', '1')
 
-from gi.repository import Gio, Adw
+from gi.repository import Gio, GLib, Adw
 
 UTILS_DIR = dirname(realpath(__file__))
 MODULE_DIR = dirname(realpath(UTILS_DIR))
@@ -82,18 +82,24 @@ class DiagmondLaunchTrampoline:
 
                     self.try_spawn_outer_process(script_path, bin_path)
 
-                    dialog = Adw.AlertDialog.new(
-                        'System restart may be needed',
-                        'As this operation will add a D-Bus '
-                        + 'system service and Polkit rules to '
-                        + 'your system, restarting your system '
-                        + 'or desktop session may be needed in '
-                        + 'order to use DiagNG.',
-                    )
-                    dialog.add_response('continue', 'Continue')
-                    dialog.set_default_response('continue')
-                    dialog.set_close_response('continue')
-                    dialog.choose(self.parent_window, None, None)
+                    def show_warning_popup():
+                        if not self.parent_window.app.diagmond_communicator.bus_connected:
+                            dialog = Adw.AlertDialog.new(
+                                'System restart may be needed',
+                                'As DiagNG added a D-Bus system service '
+                                + 'and Polkit rules to your system, '
+                                + 'restarting your system or desktop '
+                                + 'session may be needed in order to '
+                                + 'use DiagNG.',
+                            )
+                            dialog.add_response('continue', 'Continue')
+                            dialog.set_default_response('continue')
+                            dialog.set_close_response('continue')
+                            dialog.choose(self.parent_window, None, None)
+
+                        return GLib.SOURCE_REMOVE
+
+                    GLib.timeout_add_seconds(15, show_warning_popup)
 
                 else:
                     info(
