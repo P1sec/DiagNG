@@ -18,7 +18,7 @@
 #    => Display a status banner about the
 #       privileged subprocess in the main UI
 
-from os import makedirs, getenv, chdir, geteuid, execlp
+from os import makedirs, getenv, chdir, umask, chmod, geteuid, execlp
 from os.path import dirname, realpath, join, exists
 from typing import Optional
 from subprocess import run
@@ -125,6 +125,10 @@ def install_dbus_and_polkit_files(privesc_mode: bool):
             except OSError:
                 pass
 
+        prev_umask = umask(~0o644)
+        chmod(DBUS_SYSTEM_D_PATHS[0], 0o0644)
+        umask(prev_umask)
+
         if which('busctl'):
             try:
                 run(
@@ -166,9 +170,19 @@ def install_dbus_and_polkit_files(privesc_mode: bool):
             makedirs(polkit_action_paths[0], exist_ok=True)
             copy2(join(POLKIT_ACTIONS_DIR, file_name), polkit_action_paths[0])
 
+            prev_umask = umask(~0o644)
+            chmod(polkit_action_paths[0], 0o0644)
+            umask(prev_umask)
+
             if which('restorecon'):
                 try:
                     run(['restorecon', polkit_action_paths[0]])
+                except OSError:
+                    pass
+
+            if which('systemctl'):
+                try:
+                    run(['systemctl', 'restart', 'polkit'])
                 except OSError:
                     pass
 
