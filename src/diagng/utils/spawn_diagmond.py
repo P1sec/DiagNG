@@ -25,10 +25,7 @@ from subprocess import run
 from re import search
 from sys import argv
 
-import shutil
-
-shutil._copyxattr = lambda *args, **kwargs: None
-from shutil import which, copy2
+from shutil import which, copy
 
 UTILS_DIR = dirname(realpath(__file__))
 MODULE_DIR = dirname(realpath(UTILS_DIR))
@@ -115,7 +112,7 @@ def install_dbus_and_polkit_files(privesc_mode: bool):
     else:
         escalate_root(privesc_mode)
         makedirs(DBUS_SYSTEM_D_PATHS[0], exist_ok=True)
-        copy2(
+        copy(
             join(DBUS_SYSTEM_D_DIR, DBUS_SYSTEM_D_FILE), DBUS_SYSTEM_D_PATHS[0]
         )
 
@@ -126,7 +123,7 @@ def install_dbus_and_polkit_files(privesc_mode: bool):
                 pass
 
         prev_umask = umask(~0o644)
-        chmod(DBUS_SYSTEM_D_PATHS[0], 0o0644)
+        chmod(join(DBUS_SYSTEM_D_PATHS[0], DBUS_SYSTEM_D_FILE), 0o0644)
         umask(prev_umask)
 
         if which('busctl'):
@@ -168,10 +165,10 @@ def install_dbus_and_polkit_files(privesc_mode: bool):
         else:
             escalate_root(privesc_mode)
             makedirs(polkit_action_paths[0], exist_ok=True)
-            copy2(join(POLKIT_ACTIONS_DIR, file_name), polkit_action_paths[0])
+            copy(join(POLKIT_ACTIONS_DIR, file_name), polkit_action_paths[0])
 
             prev_umask = umask(~0o644)
-            chmod(polkit_action_paths[0], 0o0644)
+            chmod(join(polkit_action_paths[0], file_name), 0o0644)
             umask(prev_umask)
 
             if which('restorecon'):
