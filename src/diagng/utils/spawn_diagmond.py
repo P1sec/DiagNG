@@ -20,11 +20,15 @@
 
 from os import makedirs, getenv, chdir, geteuid, execlp
 from os.path import dirname, realpath, join, exists
-from shutil import which, copy2
 from typing import Optional
 from subprocess import run
 from re import search
 from sys import argv
+
+import shutil
+
+shutil._copyxattr = lambda *args, **kwargs: None
+from shutil import which, copy2
 
 UTILS_DIR = dirname(realpath(__file__))
 MODULE_DIR = dirname(realpath(UTILS_DIR))
