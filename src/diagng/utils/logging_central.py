@@ -163,11 +163,8 @@ class LoggingCentral(GObject.Object):
         self.scrollback_handler = ScrollbackHandler()
         self.scrollback_handler.setLevel(DEBUG)
         self.scrollback_handler.setFormatter(NoColorFormatter())
-        self.logger.addHandler(self.scrollback_handler)
 
-        self.scrollback_handler = ScrollbackHandler()
-        self.scrollback_handler.setLevel(DEBUG)
-        self.scrollback_handler.setFormatter(NoColorFormatter())
+        self.logger.addHandler(self.scrollback_handler)
         self.glib_logger.addHandler(self.scrollback_handler)
 
         self.setup_glib_log_handling()
