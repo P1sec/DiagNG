@@ -26,7 +26,7 @@ Then, run:
 
 ## Utilities
 
-These command will generate a `python3-modules.json` file that can serve as a template for specifying the dependencies into `com.p1security.diagng.json`:
+These command will generate a `python3-modules.yaml` file that can serve as a template for specifying the dependencies into `com.p1security.diagng.yaml`:
 
 ```bash
 cd
@@ -38,5 +38,6 @@ uv sync --all-groups --frozen
 source .venv/bin/activate
 
 cd ~/diagng/packaging/flatpak
-~/flatpak-builder-tools/pip/flatpak-pip-generator --pyproject-file ~/diagng/pyproject.toml
+~/flatpak-builder-tools/pip/flatpak-pip-generator --yaml --pyproject-file ~/diagng/pyproject.toml \
+    --ignore-pkg pygobject
 ```

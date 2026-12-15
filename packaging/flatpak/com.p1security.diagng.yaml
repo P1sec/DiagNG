@@ -1,0 +1,94 @@
+app-id: com.p1security.diagng
+runtime: org.gnome.Platform
+
+runtime-version: "51"
+
+sdk: org.gnome.Sdk
+command: diagng
+
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.llvm22
+
+finish-args:
+  # We need this to run the GTK-4 app
+  - --share=ipc
+  - --share=network
+  - --socket=fallback-x11
+  - --socket=wayland
+  
+  # We need the --device=all permission in order to
+  # able to scan devices with pyudev.glib
+  - --device=all
+  
+  # We need this permission so that we can check
+  # for the presence of the GSMTAP v3 decoding
+  # plug-in on the system, and install it if
+  # not present
+  - --filesystem=~/.local/lib/wireshark/plugins:create
+  
+  # We need to be able to use the "flatpak-spawn"
+  # command in order to connect to raw USB devices
+  # and SPI devices in a privileged fashion on
+  # the system through the "diagmond" system DBus
+  # daemon, which will authentify privileged
+  # user-initiated actions using a PolKit request.
+  # See:
+  # - https://github.com/flathub/flathub/pull/10329#discussion_r4065045730
+  # - https://github.com/flathub-infra/flatpak-builder-lint/pull/1175
+  # - https://github.com/P1sec/DiagNG#technical-architecture
+  # - https://github.com/P1sec/DiagNG/tree/main/diagmond
+  
+  # ⚠️ We disable the access to org.freedesktop.Flatpak
+  # in the Flathub build for guidelines compliance
+  #     - --talk-name=org.freedesktop.Flatpak
+  - --system-talk-name=com.p1security.diagmond
+  
+  # We need to talk to the ModemManager daemon in
+  # order to query device status and check for the
+  # risk of interference over the system.
+  - --system-talk-name=org.freedesktop.ModemManager1
+
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm22/bin
+  prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
+  env:
+    CARGO_HOME: /run/build/diagng/.cargo
+
+modules:
+  - name: libmm-glib
+    buildsystem: meson
+    builddir: true
+    config-opts:
+      - --libdir=/app/lib
+      - --buildtype=release
+      - -Dudev=false
+      - -Dmbim=false
+      - -Dqmi=false
+      - -Dudevdir=/app/
+      - -Dbash_completion=false
+      - -Dman=false
+      - -Dsystemd_suspend_resume=false
+      - -Dpowerd_suspend_resume=false
+      - -Dsystemd_journal=false
+      - -Dsystemdsystemunitdir=no
+      - -Dpolkit=no
+      - -Dqrtr=false
+    sources:
+      - type: archive
+        url: https://gitlab.freedesktop.org/mobile-broadband/ModemManager/-/archive/1.24.2/ModemManager-1.24.2.tar.gz
+        sha256: fbc75adcc0d7b0565f256e7ff4e8872b0a37c4413ff576665f7470932d9c1b68
+  
+  - python3-modules.yaml
+
+  - name: diagng
+    buildsystem: autotools
+    no-autogen: true
+    build-options:
+      build-args:
+        - --share=network
+    make-install-args:
+      - PREFIX=/app
+    sources:
+      - type: dir
+        path: ../../

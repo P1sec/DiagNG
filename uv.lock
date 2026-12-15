@@ -39,7 +39,7 @@ requires-dist = [
     { name = "crcmod", specifier = ">=1.7" },
     { name = "kaitaistruct", specifier = ">=0.11" },
     { name = "pygobject", specifier = ">=3.56.2" },
-    { name = "pyudev", specifier = ">=0.24.4" },
+    { name = "pyudev", specifier = ">=0.24.3" },
     { name = "pyusb", specifier = ">=1.3.1" },
 ]
 
