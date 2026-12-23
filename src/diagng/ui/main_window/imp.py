@@ -83,7 +83,7 @@ class MainWindow(Adw.ApplicationWindow):
 
     usb_selection: Gtk.SingleSelection = Gtk.Template.Child()
 
-    udev_debug_viewport: Adw.PreferencesGroup = Gtk.Template.Child()
+    udev_debug_viewport: Gtk.ScrolledWindow = Gtk.Template.Child()
     udev_debug_view: GtkSource.View
     udev_sourceview_buffer: GtkSource.Buffer
 
